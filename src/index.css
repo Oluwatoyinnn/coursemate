@@ -1,0 +1,1056 @@
+@import "tailwindcss";
+
+/* Dark variant is driven by the app's own day/dark toggle (html.dark), never by the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+    overflow-x: clip; /* never let anything push the page sideways on phones */
+    -webkit-tap-highlight-color: transparent;
+    background-color: #fafaf9;
+    color: #0f172a;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  /* Smooth scroll for weekly timeline */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.dark body {
+    background-color: #020617;
+    color: #f8fafc;
+  }
+
+  /* Default theme root canvas: soft daylight off-white (cards stay pure white and lift off it) in Day Mode, Deep Obsidian in Dark Mode */
+  html #screen-root {
+    background-color: #fafaf9;
+  }
+  html.dark #screen-root {
+    background-color: #020617;
+  }
+
+  /* ==============================================================
+     THEME 1: CAMPUS EMERALD & GOLDEN PALM (FUNAAB University Vibe)
+     Day Mode: Soft Tinted Daylight Canvas + Forest Green & Gold Accents
+     Dark Mode: Deep Velvet Forest Noir (#021a12) + Jade Surfaces
+     ============================================================== */
+  html.theme-emerald body,
+  html.theme-emerald #screen-root {
+    background-color: #f5fbf7 !important;
+    background-image: none !important;
+  }
+  html.theme-emerald.dark body,
+  html.theme-emerald.dark #screen-root {
+    background-color: #021a12 !important;
+    background-image: none !important;
+  }
+
+  /* Emerald Card Surfaces & Borders */
+  html.theme-emerald.dark .dark\:bg-slate-900,
+  html.theme-emerald.dark .dark\:bg-slate-900\/95,
+  html.theme-emerald.dark .dark\:bg-slate-900\/80 {
+    background-color: #04261b !important;
+  }
+  html.theme-emerald.dark .dark\:border-slate-800 {
+    border-color: rgba(16, 185, 129, 0.22) !important;
+  }
+  html.theme-emerald header,
+  html.theme-emerald .sticky.top-0 {
+    border-color: rgba(16, 185, 129, 0.15) !important;
+  }
+
+  /* Emerald Buttons & Backgrounds */
+  html.theme-emerald .bg-indigo-50 { background-color: #ecfdf5 !important; }
+  html.theme-emerald .bg-indigo-100 { background-color: #d1fae5 !important; }
+  html.theme-emerald .bg-indigo-200 { background-color: #a7f3d0 !important; }
+  html.theme-emerald .bg-indigo-600 { background-color: #059669 !important; }
+  html.theme-emerald .bg-indigo-700 { background-color: #047857 !important; }
+  html.theme-emerald .hover\:bg-indigo-50:hover { background-color: #ecfdf5 !important; }
+  html.theme-emerald .hover\:bg-indigo-100:hover { background-color: #d1fae5 !important; }
+  html.theme-emerald .hover\:bg-indigo-600:hover { background-color: #059669 !important; }
+  html.theme-emerald .hover\:bg-indigo-700:hover { background-color: #047857 !important; }
+  html.theme-emerald.dark .dark\:bg-indigo-950,
+  html.theme-emerald.dark .dark\:bg-indigo-950\/40,
+  html.theme-emerald.dark .dark\:bg-indigo-950\/50,
+  html.theme-emerald.dark .dark\:bg-indigo-950\/60 {
+    background-color: rgba(6, 78, 59, 0.5) !important;
+  }
+  html.theme-emerald.dark .dark\:hover\:bg-indigo-900\/60:hover {
+    background-color: rgba(6, 78, 59, 0.7) !important;
+  }
+
+  /* Emerald Gradients */
+  html.theme-emerald .from-indigo-50\/70,
+  html.theme-emerald .from-indigo-50\/80,
+  html.theme-emerald .from-indigo-50\/90,
+  html.theme-emerald .from-indigo-50 {
+    --tw-gradient-from: #ecfdf5 var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgba(236, 253, 245, 0) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+  html.theme-emerald .to-purple-50\/50,
+  html.theme-emerald .to-purple-50\/60,
+  html.theme-emerald .to-purple-50 {
+    --tw-gradient-to: #d1fae5 var(--tw-gradient-to-position) !important;
+  }
+  html.theme-emerald.dark .from-indigo-950\/40,
+  html.theme-emerald.dark .from-indigo-950 {
+    --tw-gradient-from: rgba(6, 78, 59, 0.5) var(--tw-gradient-from-position) !important;
+  }
+  html.theme-emerald.dark .to-indigo-950\/40,
+  html.theme-emerald.dark .to-indigo-950 {
+    --tw-gradient-to: rgba(6, 78, 59, 0.3) var(--tw-gradient-to-position) !important;
+  }
+
+  /* Emerald Text & Accent Colors */
+  html.theme-emerald .text-indigo-400 { color: #34d399 !important; }
+  html.theme-emerald .text-indigo-600 { color: #059669 !important; }
+  html.theme-emerald .text-indigo-700 { color: #047857 !important; }
+  html.theme-emerald .text-indigo-800 { color: #065f46 !important; }
+  html.theme-emerald .text-indigo-900,
+  html.theme-emerald .text-indigo-900\/90 { color: #064e3b !important; }
+  html.theme-emerald .text-indigo-950 { color: #022c22 !important; }
+  html.theme-emerald.dark .dark\:text-indigo-200 { color: #a7f3d0 !important; }
+  html.theme-emerald.dark .dark\:text-indigo-300,
+  html.theme-emerald.dark .dark\:text-indigo-300\/80 { color: #6ee7b7 !important; }
+  html.theme-emerald.dark .dark\:text-indigo-400 { color: #34d399 !important; }
+
+  /* Emerald Borders & Rings */
+  html.theme-emerald .border-indigo-100 { border-color: #d1fae5 !important; }
+  html.theme-emerald .border-indigo-200,
+  html.theme-emerald .border-indigo-200\/80,
+  html.theme-emerald .border-indigo-200\/90 { border-color: #a7f3d0 !important; }
+  html.theme-emerald .border-indigo-300 { border-color: #6ee7b7 !important; }
+  html.theme-emerald .border-indigo-500,
+  html.theme-emerald .border-indigo-500\/30 { border-color: #10b981 !important; }
+  html.theme-emerald .border-indigo-600 { border-color: #059669 !important; }
+  html.theme-emerald.dark .dark\:border-indigo-800,
+  html.theme-emerald.dark .dark\:border-indigo-800\/80,
+  html.theme-emerald.dark .dark\:border-indigo-900\/50,
+  html.theme-emerald.dark .dark\:border-indigo-900\/60,
+  html.theme-emerald.dark .dark\:border-indigo-900\/70 {
+    border-color: rgba(6, 78, 59, 0.7) !important;
+  }
+  html.theme-emerald .ring-indigo-500,
+  html.theme-emerald .ring-indigo-600,
+  html.theme-emerald .focus\:ring-indigo-500:focus {
+    --tw-ring-color: #10b981 !important;
+  }
+
+  /* Emerald Logo & Brand Wordmark */
+  html.theme-emerald svg[aria-label="Course Mate official brand logo"],
+  html.theme-emerald svg[aria-label="Course Mate brand mark"] {
+    color: #059669 !important;
+  }
+  html.theme-emerald.dark svg[aria-label="Course Mate official brand logo"],
+  html.theme-emerald.dark svg[aria-label="Course Mate brand mark"] {
+    color: #34d399 !important;
+  }
+  html.theme-emerald .text-\[\#3b188c\] {
+    color: #065f46 !important;
+  }
+
+  /* ==============================================================
+     THEME 2: CYBER TEAL & NEON SILICON (Tech & Computing Aesthetic)
+     Day Mode: Soft Tinted Daylight Canvas + Electric Cyan & Teal Accents
+     Dark Mode: Deep Cyber-Obsidian (#02141a) + Cyan Glow Surfaces
+     ============================================================== */
+  html.theme-cyber body,
+  html.theme-cyber #screen-root {
+    background-color: #f4fbfc !important;
+    background-image: none !important;
+  }
+  html.theme-cyber.dark body,
+  html.theme-cyber.dark #screen-root {
+    background-color: #02141a !important;
+    background-image: none !important;
+  }
+
+  /* Cyber Card Surfaces & Borders */
+  html.theme-cyber.dark .dark\:bg-slate-900,
+  html.theme-cyber.dark .dark\:bg-slate-900\/95,
+  html.theme-cyber.dark .dark\:bg-slate-900\/80 {
+    background-color: #041f27 !important;
+  }
+  html.theme-cyber.dark .dark\:border-slate-800 {
+    border-color: rgba(6, 182, 212, 0.22) !important;
+  }
+  html.theme-cyber header,
+  html.theme-cyber .sticky.top-0 {
+    border-color: rgba(6, 182, 212, 0.18) !important;
+  }
+
+  /* Cyber Buttons & Backgrounds */
+  html.theme-cyber .bg-indigo-50 { background-color: #ecfeff !important; }
+  html.theme-cyber .bg-indigo-100 { background-color: #cffafe !important; }
+  html.theme-cyber .bg-indigo-200 { background-color: #a5f3fc !important; }
+  html.theme-cyber .bg-indigo-600 { background-color: #0891b2 !important; }
+  html.theme-cyber .bg-indigo-700 { background-color: #0e7490 !important; }
+  html.theme-cyber .hover\:bg-indigo-50:hover { background-color: #ecfeff !important; }
+  html.theme-cyber .hover\:bg-indigo-100:hover { background-color: #cffafe !important; }
+  html.theme-cyber .hover\:bg-indigo-600:hover { background-color: #0891b2 !important; }
+  html.theme-cyber .hover\:bg-indigo-700:hover { background-color: #0e7490 !important; }
+  html.theme-cyber.dark .dark\:bg-indigo-950,
+  html.theme-cyber.dark .dark\:bg-indigo-950\/40,
+  html.theme-cyber.dark .dark\:bg-indigo-950\/50,
+  html.theme-cyber.dark .dark\:bg-indigo-950\/60 {
+    background-color: rgba(22, 78, 99, 0.5) !important;
+  }
+  html.theme-cyber.dark .dark\:hover\:bg-indigo-900\/60:hover {
+    background-color: rgba(22, 78, 99, 0.7) !important;
+  }
+
+  /* Cyber Gradients */
+  html.theme-cyber .from-indigo-50\/70,
+  html.theme-cyber .from-indigo-50\/80,
+  html.theme-cyber .from-indigo-50\/90,
+  html.theme-cyber .from-indigo-50 {
+    --tw-gradient-from: #ecfeff var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgba(236, 254, 255, 0) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+  html.theme-cyber .to-purple-50\/50,
+  html.theme-cyber .to-purple-50\/60,
+  html.theme-cyber .to-purple-50 {
+    --tw-gradient-to: #cffafe var(--tw-gradient-to-position) !important;
+  }
+  html.theme-cyber.dark .from-indigo-950\/40,
+  html.theme-cyber.dark .from-indigo-950 {
+    --tw-gradient-from: rgba(22, 78, 99, 0.5) var(--tw-gradient-from-position) !important;
+  }
+  html.theme-cyber.dark .to-indigo-950\/40,
+  html.theme-cyber.dark .to-indigo-950 {
+    --tw-gradient-to: rgba(22, 78, 99, 0.3) var(--tw-gradient-to-position) !important;
+  }
+
+  /* Cyber Text & Accent Colors */
+  html.theme-cyber .text-indigo-400 { color: #22d3ee !important; }
+  html.theme-cyber .text-indigo-600 { color: #0891b2 !important; }
+  html.theme-cyber .text-indigo-700 { color: #0e7490 !important; }
+  html.theme-cyber .text-indigo-800 { color: #155e75 !important; }
+  html.theme-cyber .text-indigo-900,
+  html.theme-cyber .text-indigo-900\/90 { color: #164e63 !important; }
+  html.theme-cyber .text-indigo-950 { color: #083344 !important; }
+  html.theme-cyber.dark .dark\:text-indigo-200 { color: #a5f3fc !important; }
+  html.theme-cyber.dark .dark\:text-indigo-300,
+  html.theme-cyber.dark .dark\:text-indigo-300\/80 { color: #67e8f9 !important; }
+  html.theme-cyber.dark .dark\:text-indigo-400 { color: #22d3ee !important; }
+
+  /* Cyber Borders & Rings */
+  html.theme-cyber .border-indigo-100 { border-color: #cffafe !important; }
+  html.theme-cyber .border-indigo-200,
+  html.theme-cyber .border-indigo-200\/80,
+  html.theme-cyber .border-indigo-200\/90 { border-color: #a5f3fc !important; }
+  html.theme-cyber .border-indigo-300 { border-color: #67e8f9 !important; }
+  html.theme-cyber .border-indigo-500,
+  html.theme-cyber .border-indigo-500\/30 { border-color: #06b6d4 !important; }
+  html.theme-cyber .border-indigo-600 { border-color: #0891b2 !important; }
+  html.theme-cyber.dark .dark\:border-indigo-800,
+  html.theme-cyber.dark .dark\:border-indigo-800\/80,
+  html.theme-cyber.dark .dark\:border-indigo-900\/50,
+  html.theme-cyber.dark .dark\:border-indigo-900\/60,
+  html.theme-cyber.dark .dark\:border-indigo-900\/70 {
+    border-color: rgba(22, 78, 99, 0.7) !important;
+  }
+  html.theme-cyber .ring-indigo-500,
+  html.theme-cyber .ring-indigo-600,
+  html.theme-cyber .focus\:ring-indigo-500:focus {
+    --tw-ring-color: #06b6d4 !important;
+  }
+
+  /* Cyber Logo & Brand Wordmark */
+  html.theme-cyber svg[aria-label="Course Mate official brand logo"],
+  html.theme-cyber svg[aria-label="Course Mate brand mark"] {
+    color: #0891b2 !important;
+  }
+  html.theme-cyber.dark svg[aria-label="Course Mate official brand logo"],
+  html.theme-cyber.dark svg[aria-label="Course Mate brand mark"] {
+    color: #22d3ee !important;
+  }
+  html.theme-cyber .text-\[\#3b188c\] {
+    color: #0e7490 !important;
+  }
+
+  /* ==============================================================
+     THEME 3: ROYAL PURPLE & IMPERIAL AMETHYST (Laureate Scholar)
+     Day Mode: Soft Tinted Daylight Canvas + Imperial Violet Accents
+     Dark Mode: Deep Imperial Twilight (#0e061c) + Amethyst Surfaces
+     ============================================================== */
+  html.theme-royal body,
+  html.theme-royal #screen-root {
+    background-color: #f9f7fe !important;
+    background-image: none !important;
+  }
+  html.theme-royal.dark body,
+  html.theme-royal.dark #screen-root {
+    background-color: #0e061c !important;
+    background-image: none !important;
+  }
+
+  /* Royal Card Surfaces & Borders */
+  html.theme-royal.dark .dark\:bg-slate-900,
+  html.theme-royal.dark .dark\:bg-slate-900\/95,
+  html.theme-royal.dark .dark\:bg-slate-900\/80 {
+    background-color: #150a2b !important;
+  }
+  html.theme-royal.dark .dark\:border-slate-800 {
+    border-color: rgba(168, 85, 247, 0.24) !important;
+  }
+  html.theme-royal header,
+  html.theme-royal .sticky.top-0 {
+    border-color: rgba(168, 85, 247, 0.18) !important;
+  }
+
+  /* Royal Buttons & Backgrounds */
+  html.theme-royal .bg-indigo-50 { background-color: #f5f3ff !important; }
+  html.theme-royal .bg-indigo-100 { background-color: #f3e8ff !important; }
+  html.theme-royal .bg-indigo-200 { background-color: #e9d5ff !important; }
+  html.theme-royal .bg-indigo-600 { background-color: #7c3aed !important; }
+  html.theme-royal .bg-indigo-700 { background-color: #6d28d9 !important; }
+  html.theme-royal .hover\:bg-indigo-50:hover { background-color: #f5f3ff !important; }
+  html.theme-royal .hover\:bg-indigo-100:hover { background-color: #f3e8ff !important; }
+  html.theme-royal .hover\:bg-indigo-600:hover { background-color: #7c3aed !important; }
+  html.theme-royal .hover\:bg-indigo-700:hover { background-color: #6d28d9 !important; }
+  html.theme-royal.dark .dark\:bg-indigo-950,
+  html.theme-royal.dark .dark\:bg-indigo-950\/40,
+  html.theme-royal.dark .dark\:bg-indigo-950\/50,
+  html.theme-royal.dark .dark\:bg-indigo-950\/60 {
+    background-color: rgba(88, 28, 135, 0.5) !important;
+  }
+  html.theme-royal.dark .dark\:hover\:bg-indigo-900\/60:hover {
+    background-color: rgba(88, 28, 135, 0.7) !important;
+  }
+
+  /* Royal Gradients */
+  html.theme-royal .from-indigo-50\/70,
+  html.theme-royal .from-indigo-50\/80,
+  html.theme-royal .from-indigo-50\/90,
+  html.theme-royal .from-indigo-50 {
+    --tw-gradient-from: #f5f3ff var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgba(245, 243, 255, 0) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+  html.theme-royal .to-purple-50\/50,
+  html.theme-royal .to-purple-50\/60,
+  html.theme-royal .to-purple-50 {
+    --tw-gradient-to: #f3e8ff var(--tw-gradient-to-position) !important;
+  }
+  html.theme-royal.dark .from-indigo-950\/40,
+  html.theme-royal.dark .from-indigo-950 {
+    --tw-gradient-from: rgba(88, 28, 135, 0.5) var(--tw-gradient-from-position) !important;
+  }
+  html.theme-royal.dark .to-indigo-950\/40,
+  html.theme-royal.dark .to-indigo-950 {
+    --tw-gradient-to: rgba(88, 28, 135, 0.3) var(--tw-gradient-to-position) !important;
+  }
+
+  /* Royal Text & Accent Colors */
+  html.theme-royal .text-indigo-400 { color: #c084fc !important; }
+  html.theme-royal .text-indigo-600 { color: #7c3aed !important; }
+  html.theme-royal .text-indigo-700 { color: #6d28d9 !important; }
+  html.theme-royal .text-indigo-800 { color: #5b21b6 !important; }
+  html.theme-royal .text-indigo-900,
+  html.theme-royal .text-indigo-900\/90 { color: #4c1d95 !important; }
+  html.theme-royal .text-indigo-950 { color: #2e1065 !important; }
+  html.theme-royal.dark .dark\:text-indigo-200 { color: #e9d5ff !important; }
+  html.theme-royal.dark .dark\:text-indigo-300,
+  html.theme-royal.dark .dark\:text-indigo-300\/80 { color: #d8b4fe !important; }
+  html.theme-royal.dark .dark\:text-indigo-400 { color: #c084fc !important; }
+
+  /* Royal Borders & Rings */
+  html.theme-royal .border-indigo-100 { border-color: #f3e8ff !important; }
+  html.theme-royal .border-indigo-200,
+  html.theme-royal .border-indigo-200\/80,
+  html.theme-royal .border-indigo-200\/90 { border-color: #e9d5ff !important; }
+  html.theme-royal .border-indigo-300 { border-color: #d8b4fe !important; }
+  html.theme-royal .border-indigo-500,
+  html.theme-royal .border-indigo-500\/30 { border-color: #8b5cf6 !important; }
+  html.theme-royal .border-indigo-600 { border-color: #7c3aed !important; }
+  html.theme-royal.dark .dark\:border-indigo-800,
+  html.theme-royal.dark .dark\:border-indigo-800\/80,
+  html.theme-royal.dark .dark\:border-indigo-900\/50,
+  html.theme-royal.dark .dark\:border-indigo-900\/60,
+  html.theme-royal.dark .dark\:border-indigo-900\/70 {
+    border-color: rgba(88, 28, 135, 0.7) !important;
+  }
+  html.theme-royal .ring-indigo-500,
+  html.theme-royal .ring-indigo-600,
+  html.theme-royal .focus\:ring-indigo-500:focus {
+    --tw-ring-color: #8b5cf6 !important;
+  }
+
+  /* Royal Logo & Brand Wordmark */
+  html.theme-royal svg[aria-label="Course Mate official brand logo"],
+  html.theme-royal svg[aria-label="Course Mate brand mark"] {
+    color: #7c3aed !important;
+  }
+  html.theme-royal.dark svg[aria-label="Course Mate official brand logo"],
+  html.theme-royal.dark svg[aria-label="Course Mate brand mark"] {
+    color: #c084fc !important;
+  }
+  html.theme-royal .text-\[\#3b188c\] {
+    color: #5b21b6 !important;
+  }
+
+  /* ==============================================================
+     THEME 4: GOLDEN AMBER & SUNSET HARVEST (Warm Solar Glow)
+     Day Mode: Soft Tinted Daylight Canvas + Warm Amber & Gold Accents
+     Dark Mode: Roasted Espresso Amber (#170d02) + Candlelit Surfaces
+     ============================================================== */
+  html.theme-amber body,
+  html.theme-amber #screen-root {
+    background-color: #fdfaf3 !important;
+    background-image: none !important;
+  }
+  html.theme-amber.dark body,
+  html.theme-amber.dark #screen-root {
+    background-color: #170d02 !important;
+    background-image: none !important;
+  }
+
+  /* Amber Card Surfaces & Borders */
+  html.theme-amber.dark .dark\:bg-slate-900,
+  html.theme-amber.dark .dark\:bg-slate-900\/95,
+  html.theme-amber.dark .dark\:bg-slate-900\/80 {
+    background-color: #201304 !important;
+  }
+  html.theme-amber.dark .dark\:border-slate-800 {
+    border-color: rgba(245, 158, 11, 0.24) !important;
+  }
+  html.theme-amber header,
+  html.theme-amber .sticky.top-0 {
+    border-color: rgba(245, 158, 11, 0.2) !important;
+  }
+
+  /* Amber Buttons & Backgrounds */
+  html.theme-amber .bg-indigo-50 { background-color: #fffbeb !important; }
+  html.theme-amber .bg-indigo-100 { background-color: #fef3c7 !important; }
+  html.theme-amber .bg-indigo-200 { background-color: #fde68a !important; }
+  html.theme-amber .bg-indigo-600 { background-color: #d97706 !important; }
+  html.theme-amber .bg-indigo-700 { background-color: #b45309 !important; }
+  html.theme-amber .hover\:bg-indigo-50:hover { background-color: #fffbeb !important; }
+  html.theme-amber .hover\:bg-indigo-100:hover { background-color: #fef3c7 !important; }
+  html.theme-amber .hover\:bg-indigo-600:hover { background-color: #d97706 !important; }
+  html.theme-amber .hover\:bg-indigo-700:hover { background-color: #b45309 !important; }
+  html.theme-amber.dark .dark\:bg-indigo-950,
+  html.theme-amber.dark .dark\:bg-indigo-950\/40,
+  html.theme-amber.dark .dark\:bg-indigo-950\/50,
+  html.theme-amber.dark .dark\:bg-indigo-950\/60 {
+    background-color: rgba(120, 53, 15, 0.5) !important;
+  }
+  html.theme-amber.dark .dark\:hover\:bg-indigo-900\/60:hover {
+    background-color: rgba(120, 53, 15, 0.7) !important;
+  }
+
+  /* Amber Gradients */
+  html.theme-amber .from-indigo-50\/70,
+  html.theme-amber .from-indigo-50\/80,
+  html.theme-amber .from-indigo-50\/90,
+  html.theme-amber .from-indigo-50 {
+    --tw-gradient-from: #fffbeb var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgba(255, 251, 235, 0) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+  html.theme-amber .to-purple-50\/50,
+  html.theme-amber .to-purple-50\/60,
+  html.theme-amber .to-purple-50 {
+    --tw-gradient-to: #fef3c7 var(--tw-gradient-to-position) !important;
+  }
+  html.theme-amber.dark .from-indigo-950\/40,
+  html.theme-amber.dark .from-indigo-950 {
+    --tw-gradient-from: rgba(120, 53, 15, 0.5) var(--tw-gradient-from-position) !important;
+  }
+  html.theme-amber.dark .to-indigo-950\/40,
+  html.theme-amber.dark .to-indigo-950 {
+    --tw-gradient-to: rgba(120, 53, 15, 0.3) var(--tw-gradient-to-position) !important;
+  }
+
+  /* Amber Text & Accent Colors */
+  html.theme-amber .text-indigo-400 { color: #fbbf24 !important; }
+  html.theme-amber .text-indigo-600 { color: #d97706 !important; }
+  html.theme-amber .text-indigo-700 { color: #b45309 !important; }
+  html.theme-amber .text-indigo-800 { color: #92400e !important; }
+  html.theme-amber .text-indigo-900,
+  html.theme-amber .text-indigo-900\/90 { color: #78350f !important; }
+  html.theme-amber .text-indigo-950 { color: #451a03 !important; }
+  html.theme-amber.dark .dark\:text-indigo-200 { color: #fde68a !important; }
+  html.theme-amber.dark .dark\:text-indigo-300,
+  html.theme-amber.dark .dark\:text-indigo-300\/80 { color: #fcd34d !important; }
+  html.theme-amber.dark .dark\:text-indigo-400 { color: #fbbf24 !important; }
+
+  /* Amber Borders & Rings */
+  html.theme-amber .border-indigo-100 { border-color: #fef3c7 !important; }
+  html.theme-amber .border-indigo-200,
+  html.theme-amber .border-indigo-200\/80,
+  html.theme-amber .border-indigo-200\/90 { border-color: #fde68a !important; }
+  html.theme-amber .border-indigo-300 { border-color: #fcd34d !important; }
+  html.theme-amber .border-indigo-500,
+  html.theme-amber .border-indigo-500\/30 { border-color: #f59e0b !important; }
+  html.theme-amber .border-indigo-600 { border-color: #d97706 !important; }
+  html.theme-amber.dark .dark\:border-indigo-800,
+  html.theme-amber.dark .dark\:border-indigo-800\/80,
+  html.theme-amber.dark .dark\:border-indigo-900\/50,
+  html.theme-amber.dark .dark\:border-indigo-900\/60,
+  html.theme-amber.dark .dark\:border-indigo-900\/70 {
+    border-color: rgba(120, 53, 15, 0.7) !important;
+  }
+  html.theme-amber .ring-indigo-500,
+  html.theme-amber .ring-indigo-600,
+  html.theme-amber .focus\:ring-indigo-500:focus {
+    --tw-ring-color: #f59e0b !important;
+  }
+
+  /* Amber Logo & Brand Wordmark */
+  html.theme-amber svg[aria-label="Course Mate official brand logo"],
+  html.theme-amber svg[aria-label="Course Mate brand mark"] {
+    color: #d97706 !important;
+  }
+  html.theme-amber.dark svg[aria-label="Course Mate official brand logo"],
+  html.theme-amber.dark svg[aria-label="Course Mate brand mark"] {
+    color: #fbbf24 !important;
+  }
+  html.theme-amber .text-\[\#3b188c\] {
+    color: #92400e !important;
+  }
+}
+
+/* Print Styles for Certified A4 Timetable */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 10pt;
+  }
+
+  #screen-root {
+    display: none !important;
+  }
+
+  .print-only-timetable {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Brighter dark mode: lift secondary text and accent shades so they read
+   clearly on dark surfaces (surfaces themselves are unchanged).
+   --------------------------------------------------------------------------- */
+.dark {
+  --color-slate-300: #dde6f2;
+  --color-slate-400: #bac6d8;
+  --color-slate-500: #9fb0c6;
+  --color-indigo-300: #cdd6ff;
+  --color-indigo-400: #adb8ff;
+  --color-purple-300: #e0c4ff;
+  --color-purple-400: #d2a8ff;
+  --color-emerald-300: #8af0cb;
+  --color-emerald-400: #5eeab4;
+  --color-amber-300: #fde68a;
+  --color-amber-400: #fcd34d;
+  --color-orange-300: #fed7aa;
+  --color-orange-400: #fdba74;
+  --color-sky-400: #7fd6ff;
+  --color-blue-400: #93c5ff;
+}
+
+/* ---------------------------------------------------------------------------
+   Settings page: two columns on desktop, the same width as every other page
+   --------------------------------------------------------------------------- */
+.settings-columns > * {
+  break-inside: avoid;
+}
+@media (min-width: 1024px) {
+  .settings-columns {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  .settings-columns > * {
+    margin-bottom: 1.5rem;
+  }
+  .settings-columns > :first-child {
+    column-span: all;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Horizontal scroll rows: fade the right edge so students can tell there is more
+   --------------------------------------------------------------------------- */
+.scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: 1.75rem;
+}
+@media (min-width: 768px) {
+  .scroll-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-right: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Sponsored banners: one soft light sweep when they first scroll into view
+   --------------------------------------------------------------------------- */
+@keyframes ad-sweep {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+.ad-shine {
+  position: relative;
+  overflow: hidden;
+}
+.ad-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.ad-shine.ad-shine-play::after {
+  animation: ad-sweep 1.4s ease-out 1;
+}
+.dark .ad-shine::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-shine.ad-shine-play::after { animation: none; }
+}
+
+/* Course Mate's quiet cosmic atmosphere: restrained in daylight, luminous at night. */
+.cosmic-starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .78;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(124, 92, 210, .055), transparent 34%),
+    radial-gradient(ellipse at 88% 22%, rgba(69, 150, 184, .045), transparent 30%),
+    radial-gradient(ellipse at 55% 100%, rgba(211, 170, 95, .035), transparent 35%);
+}
+.cosmic-starfield i {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: #8b75c9;
+  box-shadow: 0 0 5px rgba(139, 117, 201, .38);
+  animation: cosmic-twinkle ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+.cosmic-nebula {
+  position: absolute;
+  width: 36vw;
+  height: 36vw;
+  min-width: 220px;
+  min-height: 220px;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: .13;
+  animation: cosmic-drift 32s ease-in-out infinite alternate;
+}
+.cosmic-nebula-one { left: -12%; top: 20%; background: #9c83e7; }
+.cosmic-nebula-two { right: -14%; top: 52%; background: #6bb6c7; animation-delay: -12s; }
+html.dark .cosmic-starfield {
+  opacity: .94;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(110, 82, 205, .14), transparent 36%),
+    radial-gradient(ellipse at 88% 22%, rgba(43, 133, 172, .12), transparent 32%),
+    radial-gradient(ellipse at 55% 100%, rgba(185, 143, 78, .08), transparent 36%);
+}
+html.dark .cosmic-starfield i {
+  background: #d7d0ff;
+  box-shadow: 0 0 7px rgba(178, 166, 255, .72), 0 0 15px rgba(116, 100, 220, .22);
+}
+html.dark .cosmic-nebula { opacity: .2; filter: blur(88px); }
+@keyframes cosmic-twinkle {
+  from { transform: scale(.72); opacity: .22; }
+  to { transform: scale(1.35); opacity: .9; }
+}
+@keyframes cosmic-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(.92); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-starfield i, .cosmic-nebula { animation: none !important; }
+}
+
+/* Automatic seasonal transitions keep the starfield; only the accent palette changes. */
+html.seasonal-christmas .cosmic-starfield {
+  background: radial-gradient(ellipse at 12% 8%, rgba(181, 44, 54, .06), transparent 34%), radial-gradient(ellipse at 88% 18%, rgba(23, 100, 65, .055), transparent 32%), radial-gradient(ellipse at 55% 100%, rgba(216, 182, 106, .06), transparent 36%);
+}
+html.seasonal-christmas .cosmic-starfield i { background: #b48b45; box-shadow: 0 0 7px rgba(216,182,106,.55); }
+html.dark.seasonal-christmas .cosmic-starfield i { background: #f0d99b; box-shadow: 0 0 8px rgba(240,217,155,.75); }
+html.seasonal-newyear .cosmic-starfield {
+  background: radial-gradient(ellipse at 12% 8%, rgba(83, 124, 191, .07), transparent 35%), radial-gradient(ellipse at 88% 18%, rgba(198, 164, 92, .06), transparent 32%);
+}
+html.seasonal-newyear .cosmic-starfield i { background: #b49b62; box-shadow: 0 0 7px rgba(198,164,92,.5); }
+html.dark.seasonal-newyear .cosmic-starfield i { background: #e7d6a8; box-shadow: 0 0 8px rgba(231,214,168,.8); }
+.course-mate-brand-button .seasonal-santa-hat { display: none; }
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 21px;
+  top: -3px;
+  width: 18px;
+  height: 15px;
+  background: linear-gradient(145deg, #c83245 0 72%, #fff 73% 100%);
+  clip-path: polygon(0 100%, 100% 100%, 62% 0);
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.15));
+}
+.seasonal-welcome-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(10, 15, 30, .58); backdrop-filter: blur(9px); }
+.seasonal-welcome { position: relative; width: min(100%, 430px); padding: 28px 25px 24px; border-radius: 26px; text-align: center; color: #24213c; background: linear-gradient(155deg, #fff, #f6f3ff); border: 1px solid rgba(168, 147, 222, .55); box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+html.dark .seasonal-welcome { color: #f4f1ff; background: linear-gradient(155deg, #17162d, #111b31); border-color: rgba(164,147,225,.35); }
+.seasonal-welcome-close { position: absolute; right: 14px; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(100, 84, 160, .09); font-size: 22px; }
+.seasonal-welcome-art { height: 125px; display: flex; align-items: center; justify-content: center; gap: 18px; position: relative; }
+.seasonal-santa { font-size: 78px; filter: drop-shadow(0 9px 10px rgba(40,30,70,.15)); }
+.seasonal-orbit { color: #c6a45c; font-size: 25px; }
+.seasonal-orbit.second { align-self: flex-start; margin-top: 20px; }
+.seasonal-year { font-size: 46px; font-weight: 900; letter-spacing: -.08em; color: #425f96; text-shadow: 2px 3px 0 rgba(198,164,92,.3); }
+.seasonal-eyebrow { font-size: 9px; font-weight: 900; letter-spacing: .2em; color: #8b7547; }
+.seasonal-welcome h2 { font-size: 25px; line-height: 1.15; font-weight: 900; letter-spacing: -.04em; margin: 9px 0; }
+.seasonal-welcome p:not(.seasonal-eyebrow) { font-size: 12px; line-height: 1.7; color: #657087; }
+html.dark .seasonal-welcome p:not(.seasonal-eyebrow) { color: #b5b4ca; }
+.seasonal-enter { margin: 20px auto 12px; width: 100%; padding: 13px 16px; border-radius: 13px; color: white; background: #49359a; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; }
+html.seasonal-christmas .seasonal-enter { background: #245c43; }
+html.seasonal-newyear .seasonal-enter { background: #2d4777; }
+.seasonal-welcome small { font-size: 10px; color: #7a849a; }
+@media (prefers-reduced-motion: reduce) { .seasonal-welcome *, .cosmic-starfield * { animation: none !important; transition-duration: .01ms !important; } }
+
+/* Seasonal canvas treatment, with the original Course Mate layout preserved. */
+html.seasonal-christmas body,
+html.seasonal-christmas #screen-root {
+  background-color: #fff7f5 !important;
+  background-image: radial-gradient(ellipse at 10% 0%, rgba(216,182,106,.11), transparent 34%), radial-gradient(ellipse at 92% 10%, rgba(181,44,54,.045), transparent 30%) !important;
+}
+html.dark.seasonal-christmas body,
+html.dark.seasonal-christmas #screen-root {
+  background-color: #170b10 !important;
+  background-image: radial-gradient(ellipse at 12% 0%, rgba(27,105,73,.18), transparent 35%), radial-gradient(ellipse at 90% 8%, rgba(181,44,54,.08), transparent 30%) !important;
+}
+html.seasonal-christmas #screen-root > header { background: rgba(255,250,242,.94) !important; border-color: rgba(23,75,53,.13) !important; }
+html.dark.seasonal-christmas #screen-root > header { background: rgba(7,27,22,.94) !important; border-color: rgba(117,170,139,.15) !important; }
+html.seasonal-christmas #screen-root .bg-indigo-600 { background-color: #bd2638 !important; }
+html.seasonal-christmas #screen-root .text-indigo-600,
+html.seasonal-christmas #screen-root .text-indigo-700 { color: #b51f32 !important; }
+html.dark.seasonal-christmas #screen-root .bg-indigo-600 { background-color: #d33a4b !important; }
+html.dark.seasonal-christmas #screen-root .text-indigo-400,
+html.dark.seasonal-christmas #screen-root .text-indigo-300 { color: #ff9aa5 !important; }
+html.seasonal-newyear body,
+html.seasonal-newyear #screen-root {
+  background-color: #f3f6fc !important;
+  background-image: radial-gradient(ellipse at 12% 0%, rgba(198,164,92,.13), transparent 35%), radial-gradient(ellipse at 90% 8%, rgba(91,132,190,.09), transparent 32%) !important;
+}
+html.dark.seasonal-newyear body,
+html.dark.seasonal-newyear #screen-root {
+  background-color: #080f20 !important;
+  background-image: radial-gradient(ellipse at 12% 0%, rgba(63,94,153,.2), transparent 36%), radial-gradient(ellipse at 90% 8%, rgba(198,164,92,.09), transparent 32%) !important;
+}
+html.seasonal-newyear header { background: rgba(246,249,255,.95) !important; border-color: rgba(23,43,77,.13) !important; }
+html.dark.seasonal-newyear header { background: rgba(8,15,32,.95) !important; border-color: rgba(137,160,202,.15) !important; }
+html.seasonal-newyear #screen-root .bg-indigo-600 { background-color: #2d4777 !important; }
+html.seasonal-newyear #screen-root .text-indigo-600,
+html.seasonal-newyear #screen-root .text-indigo-700 { color: #2d4777 !important; }
+html.dark.seasonal-newyear #screen-root .bg-indigo-600 { background-color: #45679f !important; }
+html.dark.seasonal-newyear #screen-root .text-indigo-400,
+html.dark.seasonal-newyear #screen-root .text-indigo-300 { color: #a9c1ed !important; }
+
+/* Seasonal mode surfaces: the brand stays Course Mate; only the visual skin changes. */
+html.seasonal-christmas #screen-root .bg-white,
+html.seasonal-christmas #screen-root .bg-white\/80,
+html.seasonal-christmas #screen-root .bg-white\/90 { background-color: #fffdf7 !important; }
+html.seasonal-christmas #screen-root .border-slate-200,
+html.seasonal-christmas #screen-root .border-slate-300 { border-color: rgba(36, 92, 67, .18) !important; }
+html.seasonal-christmas #screen-root .bg-indigo-50 { background-color: #edf5ef !important; }
+html.seasonal-christmas #screen-root .border-indigo-200 { border-color: #c7ddcf !important; }
+html.dark.seasonal-christmas #screen-root .bg-white,
+html.dark.seasonal-christmas #screen-root .bg-slate-900 { background-color: #0d241d !important; }
+html.dark.seasonal-christmas #screen-root .border-slate-800 { border-color: rgba(142, 190, 158, .17) !important; }
+html.dark.seasonal-christmas #screen-root .bg-indigo-950\/40 { background-color: rgba(24, 83, 57, .38) !important; }
+html.seasonal-newyear #screen-root .bg-white,
+html.seasonal-newyear #screen-root .bg-white\/80,
+html.seasonal-newyear #screen-root .bg-white\/90 { background-color: #fbfcff !important; }
+html.seasonal-newyear #screen-root .border-slate-200,
+html.seasonal-newyear #screen-root .border-slate-300 { border-color: rgba(54, 83, 133, .16) !important; }
+html.seasonal-newyear #screen-root .bg-indigo-50 { background-color: #edf2fb !important; }
+html.seasonal-newyear #screen-root .border-indigo-200 { border-color: #cbd7ed !important; }
+html.dark.seasonal-newyear #screen-root .bg-white,
+html.dark.seasonal-newyear #screen-root .bg-slate-900 { background-color: #101c33 !important; }
+html.dark.seasonal-newyear #screen-root .border-slate-800 { border-color: rgba(137, 160, 202, .18) !important; }
+html.dark.seasonal-newyear #screen-root .bg-indigo-950\/40 { background-color: rgba(45, 71, 119, .38) !important; }
+
+/* Christmas is intentionally unmistakably festive: Santa red, evergreen and warm white. */
+html.seasonal-christmas body { background-color: #fff7f5 !important; }
+html.dark.seasonal-christmas body { background-color: #170b10 !important; }
+html.seasonal-christmas #screen-root { background-color: #fff7f5 !important; background-image: radial-gradient(ellipse at 12% 4%, rgba(190,35,54,.09), transparent 38%), radial-gradient(ellipse at 88% 16%, rgba(25,112,72,.08), transparent 34%) !important; }
+html.dark.seasonal-christmas #screen-root { background-color: #170b10 !important; background-image: radial-gradient(ellipse at 12% 4%, rgba(190,35,54,.19), transparent 38%), radial-gradient(ellipse at 88% 16%, rgba(25,112,72,.16), transparent 34%) !important; }
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat { left: 18px; top: -5px; width: 22px; height: 19px; background: #d51f35; clip-path: polygon(0 82%, 15% 53%, 35% 25%, 61% 0, 75% 25%, 100% 86%, 100% 100%, 0 100%); border-bottom: 4px solid #fff; border-radius: 5px 8px 2px 2px; transform: rotate(-17deg); filter: drop-shadow(0 2px 2px rgba(90,0,10,.3)); }
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; right: -2px; top: -2px; }
+html.seasonal-christmas #screen-root .border-indigo-200 { border-color: rgba(189,38,56,.28) !important; }
+html.seasonal-christmas #screen-root .bg-indigo-50 { background-color: #fff0f0 !important; }
+html.dark.seasonal-christmas #screen-root .bg-indigo-950\/40 { background-color: rgba(125,24,42,.28) !important; }
+
+/* Seasonal appearance takes precedence over saved decorative themes while active. */
+@layer base {
+  html.seasonal-christmas body, html.seasonal-christmas #screen-root { background-color: #fff7f5 !important; background-image: radial-gradient(ellipse at 12% 4%, rgba(190,35,54,.10), transparent 38%), radial-gradient(ellipse at 88% 16%, rgba(25,112,72,.09), transparent 34%) !important; }
+  html.dark.seasonal-christmas body, html.dark.seasonal-christmas #screen-root { background-color: #170b10 !important; background-image: radial-gradient(ellipse at 12% 4%, rgba(190,35,54,.20), transparent 38%), radial-gradient(ellipse at 88% 16%, rgba(25,112,72,.17), transparent 34%) !important; }
+  html.seasonal-christmas #screen-root > header { background: rgba(255,247,245,.96) !important; border-color: rgba(189,38,56,.18) !important; }
+  html.dark.seasonal-christmas #screen-root > header { background: rgba(35,10,18,.96) !important; border-color: rgba(211,58,75,.24) !important; }
+  html.seasonal-christmas #screen-root .bg-indigo-600 { background-color: #bd2638 !important; }
+  html.seasonal-christmas #screen-root .text-indigo-600, html.seasonal-christmas #screen-root .text-indigo-700 { color: #b51f32 !important; }
+  html.dark.seasonal-christmas #screen-root .bg-indigo-600 { background-color: #d33a4b !important; }
+  html.dark.seasonal-christmas #screen-root .text-indigo-400, html.dark.seasonal-christmas #screen-root .text-indigo-300 { color: #ff9aa5 !important; }
+  html.seasonal-christmas #screen-root .bg-indigo-50 { background-color: #fff0f0 !important; }
+  html.seasonal-christmas #screen-root .border-indigo-200 { border-color: rgba(189,38,56,.28) !important; }
+}
+html.seasonal-christmas .cosmic-starfield i { background: #d52a40 !important; box-shadow: 0 0 8px rgba(213,42,64,.55) !important; }
+html.dark.seasonal-christmas .cosmic-starfield i { background: #ffb7a8 !important; box-shadow: 0 0 9px rgba(255,183,168,.75) !important; }
+html.seasonal-newyear .cosmic-starfield i { clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%); }
+
+
+/* Course Mate 2026/27 seasonal refinement.
+   Seasonal styling is scoped to the application shell; page-level headers remain content. */
+html.seasonal-christmas #screen-root > header {
+  background: rgba(255, 248, 242, .97) !important;
+  border-color: rgba(157, 31, 48, .22) !important;
+}
+html.dark.seasonal-christmas #screen-root > header {
+  background: rgba(43, 13, 22, .97) !important;
+  border-color: rgba(211, 75, 91, .28) !important;
+}
+html.seasonal-christmas #screen-root main header,
+html.dark.seasonal-christmas #screen-root main header {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.seasonal-christmas #screen-root {
+  background-color: #fff8f4 !important;
+  color: #392027;
+}
+html.dark.seasonal-christmas #screen-root {
+  background-color: #1b0b12 !important;
+  color: #fff2ed;
+}
+html.seasonal-christmas #screen-root .bg-white,
+html.seasonal-christmas #screen-root .bg-white\/80,
+html.seasonal-christmas #screen-root .bg-white\/90,
+html.seasonal-christmas #screen-root .bg-slate-50,
+html.seasonal-christmas #screen-root .bg-slate-50\/60 {
+  background-color: #fffdf9 !important;
+}
+html.seasonal-christmas #screen-root .bg-indigo-50,
+html.seasonal-christmas #screen-root .bg-indigo-100 {
+  background-color: #fff0ef !important;
+}
+html.seasonal-christmas #screen-root .bg-indigo-600 { background-color: #b91f36 !important; }
+html.seasonal-christmas #screen-root .text-indigo-600,
+html.seasonal-christmas #screen-root .text-indigo-700 { color: #a51f35 !important; }
+html.seasonal-christmas #screen-root .border-slate-200,
+html.seasonal-christmas #screen-root .border-slate-300,
+html.seasonal-christmas #screen-root .border-indigo-200 {
+  border-color: rgba(155, 38, 54, .2) !important;
+}
+html.dark.seasonal-christmas #screen-root .bg-white,
+html.dark.seasonal-christmas #screen-root .bg-white\/80,
+html.dark.seasonal-christmas #screen-root .bg-white\/90,
+html.dark.seasonal-christmas #screen-root .bg-slate-900,
+html.dark.seasonal-christmas #screen-root .bg-slate-900\/80,
+html.dark.seasonal-christmas #screen-root .bg-slate-900\/95 {
+  background-color: #2b111b !important;
+}
+html.dark.seasonal-christmas #screen-root .bg-slate-950,
+html.dark.seasonal-christmas #screen-root .bg-slate-950\/50 {
+  background-color: #1b0b12 !important;
+}
+html.dark.seasonal-christmas #screen-root .bg-indigo-950,
+html.dark.seasonal-christmas #screen-root .bg-indigo-950\/30,
+html.dark.seasonal-christmas #screen-root .bg-indigo-950\/40,
+html.dark.seasonal-christmas #screen-root .bg-indigo-950\/50 {
+  background-color: rgba(126, 28, 48, .28) !important;
+}
+html.dark.seasonal-christmas #screen-root .dark\:bg-slate-900,
+html.dark.seasonal-christmas #screen-root .dark\:bg-slate-900\/80,
+html.dark.seasonal-christmas #screen-root .dark\:bg-slate-900\/95 {
+  background-color: #2b111b !important;
+}
+html.dark.seasonal-christmas #screen-root .dark\:border-slate-800,
+html.dark.seasonal-christmas #screen-root .dark\:border-indigo-900 {
+  border-color: rgba(218, 91, 105, .24) !important;
+}
+html.dark.seasonal-christmas #screen-root .dark\:text-white { color: #fff4ef !important; }
+html.dark.seasonal-christmas #screen-root .dark\:text-slate-100,
+html.dark.seasonal-christmas #screen-root .dark\:text-slate-200 { color: #f6e7e3 !important; }
+html.dark.seasonal-christmas #screen-root .dark\:text-indigo-300,
+html.dark.seasonal-christmas #screen-root .dark\:text-indigo-400 { color: #f5a2a9 !important; }
+
+/* New Year: midnight blue, royal blue and champagne rather than Christmas red/green. */
+html.seasonal-newyear #screen-root > header {
+  background: rgba(246, 249, 255, .97) !important;
+  border-color: rgba(45, 71, 119, .2) !important;
+}
+html.dark.seasonal-newyear #screen-root > header {
+  background: rgba(8, 15, 32, .97) !important;
+  border-color: rgba(137, 160, 202, .2) !important;
+}
+html.seasonal-newyear #screen-root main header,
+html.dark.seasonal-newyear #screen-root main header {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.seasonal-newyear #screen-root .bg-white,
+html.seasonal-newyear #screen-root .bg-white\/80,
+html.seasonal-newyear #screen-root .bg-white\/90,
+html.seasonal-newyear #screen-root .bg-slate-50 {
+  background-color: #fbfcff !important;
+}
+html.seasonal-newyear #screen-root .bg-indigo-50 { background-color: #edf2fb !important; }
+html.seasonal-newyear #screen-root .bg-indigo-600 { background-color: #304f88 !important; }
+html.seasonal-newyear #screen-root .text-indigo-600,
+html.seasonal-newyear #screen-root .text-indigo-700 { color: #304f88 !important; }
+html.dark.seasonal-newyear #screen-root .bg-white,
+html.dark.seasonal-newyear #screen-root .bg-slate-900,
+html.dark.seasonal-newyear #screen-root .bg-slate-900\/80,
+html.dark.seasonal-newyear #screen-root .bg-slate-900\/95 {
+  background-color: #101c33 !important;
+}
+html.dark.seasonal-newyear #screen-root .bg-slate-950 { background-color: #080f20 !important; }
+html.dark.seasonal-newyear #screen-root .bg-indigo-950\/30,
+html.dark.seasonal-newyear #screen-root .bg-indigo-950\/40,
+html.dark.seasonal-newyear #screen-root .bg-indigo-950\/50 {
+  background-color: rgba(45, 71, 119, .34) !important;
+}
+html.dark.seasonal-newyear #screen-root .dark\:bg-slate-900,
+html.dark.seasonal-newyear #screen-root .dark\:bg-slate-900\/80,
+html.dark.seasonal-newyear #screen-root .dark\:bg-slate-900\/95 {
+  background-color: #101c33 !important;
+}
+html.dark.seasonal-newyear #screen-root .dark\:text-white { color: #f6f8ff !important; }
+html.dark.seasonal-newyear #screen-root .dark\:text-indigo-300,
+html.dark.seasonal-newyear #screen-root .dark\:text-indigo-400 { color: #b8cbed !important; }
+
+/* Curved velvet Santa cap with dimensional trim and a separate pom-pom. */
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat {
+  left: 20px !important; top: -8px !important; width: 25px !important; height: 21px !important;
+  clip-path: polygon(5% 78%, 14% 58%, 29% 35%, 48% 15%, 69% 2%, 77% 25%, 91% 55%, 100% 80%, 95% 91%, 7% 91%) !important;
+  background: linear-gradient(145deg, #f05a63 0%, #c51f36 48%, #861629 100%) !important;
+  border: 0 !important; border-radius: 0 !important; transform: rotate(-13deg) !important;
+  filter: drop-shadow(0 2px 2px rgba(70, 8, 18, .32)) !important;
+}
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat::before {
+  content: ''; position: absolute; width: 7px; height: 7px; right: -1px; top: -1px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e8e4df 72%);
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat::after {
+  content: ''; position: absolute; left: 1px; bottom: 1px; width: 23px; height: 5px;
+  border-radius: 50% 50% 45% 45%; background: linear-gradient(#fff, #e9e4df);
+  box-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.seasonal-christmas .cosmic-starfield,
+  html.seasonal-newyear .cosmic-starfield { display: none !important; }
+}
+#screen-root :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-indigo-500, #6366f1);
+  outline-offset: 2px;
+}
+#screen-root { min-width: 0; overflow-x: clip; }
+
+
+/* Seasonal atmosphere, dialog contrast and mobile editing polish. */
+.seasonal-snowflake { position:absolute; top:-8vh; display:block; border-radius:50%; background:rgba(255,255,255,.9); box-shadow:0 0 7px rgba(255,255,255,.65); animation:seasonal-snowfall linear infinite; will-change:transform; }
+@keyframes seasonal-snowfall { from { transform:translate3d(0,-8vh,0); } to { transform:translate3d(var(--snow-drift, 18px),110vh,0); } }
+html.seasonal-christmas #screen-root > header nav button:nth-child(4)::after { content:'✦'; display:inline-block; margin-left:5px; color:#c58b42; font-size:10px; vertical-align:top; }
+html.seasonal-christmas #screen-root > header { background:rgba(255,248,244,.97)!important; border-color:rgba(159,35,54,.22)!important; }
+html.dark.seasonal-christmas #screen-root > header { background:rgba(39,12,21,.97)!important; border-color:rgba(211,75,91,.3)!important; }
+html.seasonal-christmas #screen-root { background-color:#fff8f4!important; }
+html.dark.seasonal-christmas #screen-root { background-color:#1b0b12!important; }
+html.seasonal-christmas #screen-root .bg-white, html.seasonal-christmas #screen-root .bg-white\/80, html.seasonal-christmas #screen-root .bg-white\/90, html.seasonal-christmas #screen-root .bg-slate-50 { background-color:#fffdf9!important; }
+html.seasonal-christmas #screen-root .bg-emerald-50, html.seasonal-christmas #screen-root .bg-emerald-100 { background-color:#fff0ef!important; }
+html.seasonal-christmas #screen-root .bg-emerald-600, html.seasonal-christmas #screen-root .bg-emerald-500 { background-color:#a91f38!important; }
+html.dark.seasonal-christmas #screen-root .bg-white, html.dark.seasonal-christmas #screen-root .bg-white\/80, html.dark.seasonal-christmas #screen-root .bg-white\/90, html.dark.seasonal-christmas #screen-root .bg-slate-900, html.dark.seasonal-christmas #screen-root .bg-slate-900\/80, html.dark.seasonal-christmas #screen-root .bg-slate-950 { background-color:#2b111b!important; }
+html.dark.seasonal-christmas #screen-root .bg-emerald-950\/30, html.dark.seasonal-christmas #screen-root .bg-emerald-950\/40 { background-color:rgba(126,28,48,.28)!important; }
+html.dark #screen-root .fixed.inset-0 .bg-white { background-color:#111c2d!important; color:#f1f5f9!important; border-color:#334155!important; }
+html.dark #screen-root .fixed.inset-0 .bg-white input, html.dark #screen-root .fixed.inset-0 .bg-white select, html.dark #screen-root .fixed.inset-0 .bg-white textarea { background-color:#0b1423!important; color:#f8fafc!important; border-color:#475569!important; color-scheme:dark; }
+html.dark #screen-root .fixed.inset-0 .bg-white input::placeholder, html.dark #screen-root .fixed.inset-0 .bg-white textarea::placeholder { color:#94a3b8!important; }
+html.dark.seasonal-christmas #screen-root .fixed.inset-0 .bg-white { background-color:#35121f!important; color:#fff3ed!important; border-color:#793044!important; }
+html.dark.seasonal-newyear #screen-root .fixed.inset-0 .bg-white { background-color:#102344!important; color:#f4f7ff!important; border-color:#29446e!important; }
+html.dark #screen-root :is(input,select,textarea) { color-scheme:dark; }
+@media (max-width:640px) { .seasonal-snowflake { opacity:.65; } }
+@media (prefers-reduced-motion:reduce) { .seasonal-snowflake { display:none!important; animation:none!important; } }
+
+html.seasonal-christmas .course-mate-brand-button .seasonal-santa-hat { left:54px!important; top:-9px!important; width:27px!important; height:23px!important; }
+
+html.seasonal-newyear .cosmic-starfield i:nth-child(7n) { width:4px!important; height:4px!important; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation:year-end-sparkle 4.8s ease-in-out infinite; }
+@keyframes year-end-sparkle { 0%,100% { opacity:.22; transform:scale(.7) rotate(0deg); filter:drop-shadow(0 0 0 transparent); } 50% { opacity:1; transform:scale(2.1) rotate(45deg); filter:drop-shadow(0 0 8px rgba(231,202,131,.9)); } }
+@media (prefers-reduced-motion:reduce) { html.seasonal-newyear .cosmic-starfield i:nth-child(7n) { animation:none!important; } }
+html.seasonal-christmas #screen-root .lg\:hidden.fixed.bottom-0 .grid > button:nth-child(4) { position:relative; }
+html.seasonal-christmas #screen-root .lg\:hidden.fixed.bottom-0 .grid > button:nth-child(4)::before { content:''; position:absolute; top:5px; left:calc(50% + 1px); width:12px; height:8px; border-radius:8px 8px 2px 2px; background:linear-gradient(145deg,#ef626c,#b91f36); border-bottom:2px solid #fff4ef; transform:rotate(-15deg); filter:drop-shadow(0 1px 1px rgba(50,0,0,.25)); }
+
+
+/* Seasonal brand details: hats are only visible in Christmas mode. */
+.santa-hat { display: none; }
+.seasonal-christmas .santa-hat { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-christmas *, .seasonal-newyear * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Keep native controls legible when the active application appearance is dark. */
+.dark input, .dark textarea, .dark select {
+  color-scheme: dark;
+}
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Modal-wide dark contrast guard: catches nested white surfaces in dialogs and popovers. */
+html.dark #screen-root [role="dialog"] .bg-white,
+html.dark #screen-root [role="dialog"] .bg-white\/90,
+html.dark #screen-root [role="dialog"] .bg-white\/95 {
+  background-color: #111c2d !important;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+html.dark #screen-root [role="dialog"] :is(input,select,textarea) {
+  background-color: #0b1423;
+  color: #f8fafc;
+  border-color: #475569;
+  color-scheme: dark;
+}
+html.dark #screen-root [role="dialog"] :is(input,textarea)::placeholder { color: #94a3b8; }
+html.dark.seasonal-christmas #screen-root [role="dialog"] .bg-white { background-color:#35121f!important; color:#fff3ed!important; border-color:#793044!important; }
+html.dark.seasonal-newyear #screen-root [role="dialog"] .bg-white { background-color:#102344!important; color:#f4f7ff!important; border-color:#29446e!important; }
