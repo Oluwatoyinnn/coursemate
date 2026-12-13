@@ -51,3 +51,10 @@ The project source was syntax-checked across all TypeScript files. A full depend
 - Focus Timer hardening: guarded completion against repeated effect execution, made local timer counters/history persistence resilient to storage errors, removed storage writes from state updater callbacks, and made the five-minute break actually start and run with a skip control.
 - Added stronger dark and seasonal modal-surface contrast rules, including dialogs mounted outside the main screen container.
 - Verification: all 62 TS/TSX source files passed TypeScript transpilation syntax checks, and `src/index.css` passed PostCSS parsing. A full type-check and production build remain unverified because `npm ci` timed out twice in this environment; run `npm ci`, `npm run lint` and `npm run build` before deployment.
+
+### PWA update detection and banner polish — December 2026
+- Replaced the hourly service-worker update poll with an immediate check after registration and a 30-second periodic check while the app is open.
+- Re-checks when the tab becomes visible, regains focus, or reconnects to the internet.
+- Restyled the update notice as a responsive, dark-mode-aware CourseMate banner with a clear “Update & refresh” action and an updating state.
+- Kept the update user-controlled: the app detects new releases promptly and lets the student choose when to reload, avoiding surprise interruptions during study or timetable use.
+- Deployment note: the hosting layer must serve the service-worker script and app HTML with revalidation/no-cache headers; otherwise a CDN or browser cache can still delay update detection. The updated source must also be rebuilt and redeployed.

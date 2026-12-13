@@ -12,6 +12,13 @@ export default defineConfig(({ command }) => {
       tailwindcss(),
       VitePWA({
         registerType: 'prompt',
+        // Keep the waiting worker available for the in-app update banner to activate.
+        workbox: {
+          importScripts: ['sw-extra.js'],
+          cleanupOutdatedCaches: true,
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,webp}'],
+          navigateFallback: 'index.html',
+        },
         includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: './',
@@ -43,11 +50,6 @@ export default defineConfig(({ command }) => {
               purpose: 'maskable',
             },
           ],
-        },
-        workbox: {
-          importScripts: ['sw-extra.js'],
-          cleanupOutdatedCaches: true,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,webp}'],
         },
         devOptions: {
           enabled: false,
