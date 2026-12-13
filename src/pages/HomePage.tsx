@@ -3,6 +3,7 @@ import { TimetableSession, PersonalEvent, UserProfile, TimetableDay } from '../t
 import { NextClassCard } from '../components/NextClassCard';
 import { TodayTimeline } from '../components/TodayTimeline';
 import { SponsoredSpot } from '../components/SponsoredSpot';
+import { CommunityInviteCard } from '../components/CommunityHub';
 import {
   calculateFreeTimeGaps,
   getCampusNow,
@@ -46,6 +47,7 @@ interface HomePageProps {
   onOpenDaVinciShowcase?: () => void;
   onOpenAcademicCalendar?: () => void;
   onOpenCGPAEstimator?: () => void;
+  onOpenCommunityAnnouncement?: () => void;
   onAdInteraction?: () => void;
 }
 
@@ -64,6 +66,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenDaVinciShowcase,
   onOpenAcademicCalendar,
   onOpenCGPAEstimator,
+  onOpenCommunityAnnouncement,
   onAdInteraction,
 }) => {
   // Accurately synchronize with West Africa Time (WAT)
@@ -196,6 +199,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
       </div>
+
+      <CommunityInviteCard onOpen={onOpenCommunityAnnouncement || (() => {})} />
 
       {showSeasonalInvite && (
         <button onClick={() => onNavigateTab('settings')} className="w-full flex items-center justify-between gap-3 rounded-xl border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/20 px-3 py-2 text-left hover:border-amber-300 dark:hover:border-amber-800 transition-colors">

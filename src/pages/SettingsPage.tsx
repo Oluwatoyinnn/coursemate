@@ -1026,12 +1026,16 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             Course Mate <FunaabMark size="xs" className="ml-1.5 align-middle" />
           </p>
           <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-            Built for FUNAAB students on the official TIMTEC timetable (v{OFFICIAL_METADATA.timetableVersion}, updated {APP_DATA_UPDATED}). Course Mate is an unofficial student tool.
+            CourseMate is the product brand; FUNAAB is its first university deployment. Built for FUNAAB students on the official TIMTEC timetable (v{OFFICIAL_METADATA.timetableVersion}, updated {APP_DATA_UPDATED}). Course Mate is an unofficial student tool.
             {' '}Spot a wrong class, time or venue? <button type="button" onClick={onOpenFeedback} className="font-semibold text-indigo-600 dark:text-indigo-400 underline underline-offset-2">Report it</button>.
           </p>
           <div className="pt-0.5 space-y-0.5">
             <p className="font-semibold text-slate-900 dark:text-white">
               Designed & built by <strong className="text-indigo-600 dark:text-indigo-400">Sisco</strong>
+            </p>
+            <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">Developer: Sisco Ask</p>
+            <p className="text-[11px] text-slate-600 dark:text-slate-300">
+              A product of <a href="https://www.linkedin.com/company/thesiscoinitiative/" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">The Sisco Initiative</a>.
             </p>
             <p className="text-slate-800 dark:text-slate-200">
               Sholuade AbdulRasak Akorede

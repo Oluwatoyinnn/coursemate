@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { UserProfile, TimetableSession, PersonalEvent } from '../types';
 import examData from '../data/examTimetables.json';
+import { AcademicCommunityInvite } from '../components/CommunityHub';
 import { OFFICIAL_METADATA } from '../data/timetable';
 import {
   AlarmClock, BookOpen, CheckCircle2, Circle, Clock3, Download, ExternalLink,
@@ -40,6 +41,9 @@ const readChecklist = (): ChecklistItem[] => {
 const safeRead = <T,>(key: string, fallback: T): T => {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback; } catch { return fallback; }
 };
+const safeNumber = (key: string, fallback = 0): number => {
+  try { const raw = localStorage.getItem(key); if (raw === null) return fallback; const value = Number(raw); return Number.isFinite(value) ? value : fallback; } catch { return fallback; }
+};
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 const today = () => { const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()); const part = (type: string) => parts.find((p) => p.type === type)?.value || ''; return `${part('year')}-${part('month')}-${part('day')}`; };
 
@@ -72,8 +76,9 @@ export const StudentSpacePage: React.FC<StudentSpacePageProps> = ({ userProfile,
   const [focusSeconds, setFocusSeconds] = useState(() => { const saved = safeRead<{ remaining?: number; endsAt?: number; running?: boolean }>('coursemate_focus_timer_v2', {}); return saved.running && saved.endsAt ? Math.max(0, Math.ceil((saved.endsAt - Date.now()) / 1000)) : (saved.remaining ?? 25 * 60); });
   const [focusRunning, setFocusRunning] = useState(() => { const saved = safeRead<{ endsAt?: number; running?: boolean }>('coursemate_focus_timer_v2', {}); return !!saved.running && !!saved.endsAt; });
   const [focusEndAt, setFocusEndAt] = useState<number | null>(() => { const saved = safeRead<{ endsAt?: number; running?: boolean }>('coursemate_focus_timer_v2', {}); return saved.running && saved.endsAt ? saved.endsAt : null; });
-  const [focusCount, setFocusCount] = useState(() => Number(localStorage.getItem(FOCUS_KEY) || 0));
-  const [focusMinutes, setFocusMinutes] = useState(() => Number(localStorage.getItem(FOCUS_MINUTES_KEY) || 0));
+  const [focusCount, setFocusCount] = useState(() => safeNumber(FOCUS_KEY));
+  const [focusMinutes, setFocusMinutes] = useState(() => safeNumber(FOCUS_MINUTES_KEY));
+  const completionHandledRef = useRef<string | null>(null);
   const [focusHistory, setFocusHistory] = useState<FocusRecord[]>(() => safeRead(FOCUS_HISTORY_KEY, []));
   const [activeFocus, setActiveFocus] = useState<ActiveFocus | null>(() => safeRead(ACTIVE_FOCUS_KEY, null));
   const [focusSubject, setFocusSubject] = useState('');
@@ -88,8 +93,10 @@ export const StudentSpacePage: React.FC<StudentSpacePageProps> = ({ userProfile,
   useEffect(() => { localStorage.setItem(GOALS_KEY, JSON.stringify(goals)); }, [goals]);
   useEffect(() => { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist)); }, [checklist]);
   useEffect(() => { localStorage.setItem(WRAPPED_KEY, JSON.stringify(wrapped)); }, [wrapped]);
-  useEffect(() => { localStorage.setItem(FOCUS_HISTORY_KEY, JSON.stringify(focusHistory)); }, [focusHistory]);
-  useEffect(() => { if (activeFocus) localStorage.setItem(ACTIVE_FOCUS_KEY, JSON.stringify(activeFocus)); else localStorage.removeItem(ACTIVE_FOCUS_KEY); }, [activeFocus]);
+  useEffect(() => { try { localStorage.setItem(FOCUS_HISTORY_KEY, JSON.stringify(focusHistory)); } catch { /* preserve in-memory history if storage is unavailable */ } }, [focusHistory]);
+  useEffect(() => { try { if (activeFocus) localStorage.setItem(ACTIVE_FOCUS_KEY, JSON.stringify(activeFocus)); else localStorage.removeItem(ACTIVE_FOCUS_KEY); } catch { /* timer remains usable for this visit */ } }, [activeFocus]);
+  useEffect(() => { try { localStorage.setItem(FOCUS_KEY, String(focusCount)); } catch { /* storage may be unavailable */ } }, [focusCount]);
+  useEffect(() => { try { localStorage.setItem(FOCUS_MINUTES_KEY, String(focusMinutes)); } catch { /* storage may be unavailable */ } }, [focusMinutes]);
   // Deadline-based countdown avoids accumulating interval drift and survives refresh.
   useEffect(() => {
     if (!focusRunning || !focusEndAt) return;
@@ -108,12 +115,17 @@ export const StudentSpacePage: React.FC<StudentSpacePageProps> = ({ userProfile,
   }, [focusRunning, focusEndAt, focusSeconds, focusLength, focusPhase]);
   useEffect(() => {
     if (!focusRunning || focusSeconds !== 0) return;
+    // Effects may be replayed in development/StrictMode. Handle each phase/end-time once.
+    const completionToken = `${focusPhase}:${focusEndAt ?? 'no-end-time'}`;
+    if (completionHandledRef.current === completionToken) return;
+    completionHandledRef.current = completionToken;
+
     if (focusPhase === 'focus') {
       if (activeFocus) {
         const record: FocusRecord = { id: activeFocus.id, startedAt: activeFocus.startedAt, endedAt: Date.now(), durationSeconds: activeFocus.plannedMinutes * 60, plannedMinutes: activeFocus.plannedMinutes, subject: activeFocus.subject, status: 'completed' };
-        setFocusHistory(items => [record, ...items]);
-        setFocusCount(count => { const next=count+1; localStorage.setItem(FOCUS_KEY,String(next)); return next; });
-        setFocusMinutes(minutes => { const next=minutes+activeFocus.plannedMinutes; localStorage.setItem(FOCUS_MINUTES_KEY,String(next)); return next; });
+        setFocusHistory(items => items.some(item => item.id === record.id) ? items : [record, ...items]);
+        setFocusCount(count => count + 1);
+        setFocusMinutes(minutes => minutes + activeFocus.plannedMinutes);
         setActiveFocus(null);
       }
       setFocusRunning(false); setFocusEndAt(null); setFocusPhase('break'); setFocusSeconds(5*60);
@@ -122,21 +134,23 @@ export const StudentSpacePage: React.FC<StudentSpacePageProps> = ({ userProfile,
       setFocusRunning(false); setFocusEndAt(null); setFocusPhase('focus'); setFocusSeconds(focusLength*60);
       setNotice('Break complete. Ready for another focus session?');
     }
-  }, [focusRunning, focusSeconds, focusPhase, focusLength, activeFocus]);
+  }, [focusRunning, focusSeconds, focusPhase, focusLength, activeFocus, focusEndAt]);
   useEffect(() => { if (!notice) return; const timer = window.setTimeout(() => setNotice(''), 4500); return () => window.clearTimeout(timer); }, [notice]);
 
   const elapsedActiveSeconds = () => {
     if (!activeFocus) return 0;
-    const runningElapsed = focusRunning ? Math.max(0, Date.now() - (focusEndAt! - focusSeconds * 1000)) / 1000 : 0;
+    const runningElapsed = focusRunning && focusEndAt ? Math.max(0, Date.now() - (focusEndAt - focusSeconds * 1000)) / 1000 : 0;
     return Math.max(0, Math.min(activeFocus.plannedMinutes * 60, Math.floor(activeFocus.elapsedBeforePause + runningElapsed)));
   };
   const saveInterruptedFocus = () => {
     if (!activeFocus) return;
     const durationSeconds = elapsedActiveSeconds();
-    const record: FocusRecord = { id: activeFocus.id, startedAt: activeFocus.startedAt, endedAt: Date.now(), durationSeconds, plannedMinutes: activeFocus.plannedMinutes, subject: activeFocus.subject, status: 'interrupted' };
-    setFocusHistory(items => [record, ...items]);
-    setFocusCount(count => { const next=count+1; localStorage.setItem(FOCUS_KEY,String(next)); return next; });
-    setFocusMinutes(minutes => { const next=minutes+Math.floor(durationSeconds/60); localStorage.setItem(FOCUS_MINUTES_KEY,String(next)); return next; });
+    if (durationSeconds > 0) {
+      const record: FocusRecord = { id: activeFocus.id, startedAt: activeFocus.startedAt, endedAt: Date.now(), durationSeconds, plannedMinutes: activeFocus.plannedMinutes, subject: activeFocus.subject, status: 'interrupted' };
+      setFocusHistory(items => items.some(item => item.id === record.id) ? items : [record, ...items]);
+      setFocusCount(count => count + 1);
+      setFocusMinutes(minutes => minutes + Math.floor(durationSeconds / 60));
+    }
     setActiveFocus(null); setFocusRunning(false); setFocusEndAt(null); setFocusPhase('focus'); setFocusSeconds(focusLength*60);
     setShowStopConfirm(false); setNotice(`Saved ${Math.floor(durationSeconds/60)}m ${durationSeconds%60}s of focused study.`);
   };
@@ -306,6 +320,7 @@ export const StudentSpacePage: React.FC<StudentSpacePageProps> = ({ userProfile,
       <h1 className="relative mt-2 text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">Make Every Semester Count.</h1>
       <p className="relative mt-2 max-w-xl text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Your personal space to focus, organise, achieve and grow{userProfile.preferredName ? `, ${userProfile.preferredName}` : ''}.</p>
     </section>
+    <AcademicCommunityInvite />
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-3"><p className="text-[10px] text-slate-500">Focus sessions</p><p className="text-xl font-black text-slate-900 dark:text-white">{focusCount}</p></div>
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-3"><p className="text-[10px] text-slate-500">Study time (tracked)</p><p className="text-xl font-black text-slate-900 dark:text-white">{Math.floor(focusMinutes / 60)}h {focusMinutes % 60}m</p></div>
@@ -336,7 +351,10 @@ export const StudentSpacePage: React.FC<StudentSpacePageProps> = ({ userProfile,
           </div>
           {showStopConfirm&&<div className="fixed inset-0 z-[130] bg-slate-950/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true"><div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 text-slate-900 dark:text-slate-100 shadow-2xl space-y-3"><h3 className="font-extrabold">End this focus session?</h3><p className="text-sm text-slate-600 dark:text-slate-300">Your actual focused time will be saved, even if you stop early.</p><div className="flex flex-wrap justify-end gap-2"><button onClick={()=>setShowStopConfirm(false)} className="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold">Continue studying</button><button onClick={saveInterruptedFocus} className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Stop & save</button><button onClick={()=>{setActiveFocus(null);setFocusRunning(false);setFocusEndAt(null);setFocusSeconds(focusLength*60);setShowStopConfirm(false);setNotice('Session discarded.');}} className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold text-white">Discard</button></div></div></div>}
         </div>
-        <div className="flex justify-center"><button onClick={()=>{if(activeFocus){setNotice('Finish your active focus session before starting a break.');return;}setFocusRunning(false);setFocusEndAt(null);setFocusPhase('break');setFocusSeconds(5*60);}} className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">Set a 5-minute break</button></div>
+        <div className="flex justify-center gap-4 flex-wrap">
+          <button onClick={()=>{if(activeFocus){setNotice('Finish your active focus session before starting a break.');return;}setFocusPhase('break');setFocusSeconds(5*60);setFocusEndAt(Date.now()+5*60*1000);setFocusRunning(true);}} disabled={!!activeFocus || (focusPhase === 'break' && focusRunning)} className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 disabled:opacity-40">Start a 5-minute break</button>
+          {focusPhase === 'break' && <button onClick={()=>{setFocusRunning(false);setFocusEndAt(null);setFocusPhase('focus');setFocusSeconds(focusLength*60);}} className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Skip break</button>}
+        </div>
         <p className="text-center text-[10px] text-slate-400">All sessions are saved locally, including interrupted sessions and sessions shorter than one minute.</p>
       </div>
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">

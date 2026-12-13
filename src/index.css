@@ -1054,3 +1054,39 @@ html.dark #screen-root [role="dialog"] :is(input,select,textarea) {
 html.dark #screen-root [role="dialog"] :is(input,textarea)::placeholder { color: #94a3b8; }
 html.dark.seasonal-christmas #screen-root [role="dialog"] .bg-white { background-color:#35121f!important; color:#fff3ed!important; border-color:#793044!important; }
 html.dark.seasonal-newyear #screen-root [role="dialog"] .bg-white { background-color:#102344!important; color:#f4f7ff!important; border-color:#29446e!important; }
+
+/* Release community modal: explicit surfaces keep seasonal/dark overrides readable. */
+.cm-community-dialog { background-color:#ffffff; color:#0f172a; }
+html.dark .cm-community-dialog { background-color:#0f172a; color:#f1f5f9; border-color:#334155; }
+html.seasonal-christmas .cm-community-dialog { background-color:#fffdf9; color:#392027; border-color:rgba(155,38,54,.22); }
+html.dark.seasonal-christmas .cm-community-dialog { background-color:#2b111b; color:#fff3ed; border-color:#793044; }
+html.seasonal-newyear .cm-community-dialog { background-color:#fbfcff; color:#20385f; border-color:rgba(45,71,119,.2); }
+html.dark.seasonal-newyear .cm-community-dialog { background-color:#101c33; color:#f4f7ff; border-color:#29446e; }
+html.dark.seasonal-christmas .cm-community-dialog :is(.text-slate-900,.text-slate-800,.text-slate-700) { color:#fff3ed !important; }
+html.dark.seasonal-christmas .cm-community-dialog :is(.text-slate-600,.text-slate-500,.text-slate-400) { color:#e4c9ce !important; }
+html.dark.seasonal-newyear .cm-community-dialog :is(.text-slate-900,.text-slate-800,.text-slate-700) { color:#f4f7ff !important; }
+html.dark.seasonal-newyear .cm-community-dialog :is(.text-slate-600,.text-slate-500,.text-slate-400) { color:#c5d2e8 !important; }
+html.dark.seasonal-christmas .cm-community-dialog .bg-slate-50 { background-color:#35121f !important; }
+html.dark.seasonal-newyear .cm-community-dialog .bg-slate-50 { background-color:#172b49 !important; }
+.cm-community-dialog :is(a,button):focus-visible { outline:2px solid #10b981; outline-offset:3px; }
+
+/* Modal contrast guard also covers overlays mounted outside #screen-root. */
+html.dark .fixed.inset-0 .bg-white,
+html.dark .fixed.inset-0 .bg-white\/80,
+html.dark .fixed.inset-0 .bg-white\/90 {
+  background-color:#111c2d !important;
+  color:#f1f5f9 !important;
+  border-color:#334155 !important;
+}
+html.dark .fixed.inset-0 .bg-white :is(.text-slate-900,.text-slate-800,.text-slate-700) { color:#f1f5f9 !important; }
+html.dark .fixed.inset-0 .bg-white :is(.text-slate-600,.text-slate-500,.text-slate-400) { color:#cbd5e1 !important; }
+html.dark.seasonal-christmas .fixed.inset-0 .bg-white,
+html.dark.seasonal-christmas .fixed.inset-0 .bg-white\/80,
+html.dark.seasonal-christmas .fixed.inset-0 .bg-white\/90 { background-color:#35121f !important; color:#fff3ed !important; border-color:#793044 !important; }
+html.dark.seasonal-christmas .fixed.inset-0 .bg-white :is(.text-slate-900,.text-slate-800,.text-slate-700) { color:#fff3ed !important; }
+html.dark.seasonal-christmas .fixed.inset-0 .bg-white :is(.text-slate-600,.text-slate-500,.text-slate-400) { color:#e4c9ce !important; }
+html.dark.seasonal-newyear .fixed.inset-0 .bg-white,
+html.dark.seasonal-newyear .fixed.inset-0 .bg-white\/80,
+html.dark.seasonal-newyear .fixed.inset-0 .bg-white\/90 { background-color:#102344 !important; color:#f4f7ff !important; border-color:#29446e !important; }
+html.dark.seasonal-newyear .fixed.inset-0 .bg-white :is(.text-slate-900,.text-slate-800,.text-slate-700) { color:#f4f7ff !important; }
+html.dark.seasonal-newyear .fixed.inset-0 .bg-white :is(.text-slate-600,.text-slate-500,.text-slate-400) { color:#c5d2e8 !important; }

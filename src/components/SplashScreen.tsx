@@ -103,8 +103,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           <Sparkles className="w-3 h-3 text-amber-400 fill-amber-400" />
         </div>
         <span className="text-[9.5px] font-mono tracking-wider text-slate-400 dark:text-slate-500 uppercase">
-          First Semester Student Companion
+          Your university experience, organised.
         </span>
+        <a href="https://www.linkedin.com/company/thesiscoinitiative/" target="_blank" rel="noopener noreferrer" className="text-[9px] font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300">
+          A product of The Sisco Initiative
+        </a>
       </div>
     </div>
   );

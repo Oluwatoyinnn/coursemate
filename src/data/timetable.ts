@@ -80,6 +80,8 @@ export const OFFICIAL_METADATA = {
   ],
   credits: {
     builder: 'Sisco',
+    developer: 'Sisco Ask',
+    organisation: 'The Sisco Initiative',
     fullName: 'Sholuade AbdulRasak Akorede',
     role: 'Cyber Security Student • COLCOMPS (College of Computing)',
     portfolioUrl: 'https://siscoask.vercel.app'

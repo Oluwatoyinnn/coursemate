@@ -57,6 +57,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { Starfield } from './components/Starfield';
 import { StudentSpacePage } from './pages/StudentSpacePage';
 import { ExamsPage } from './pages/ExamsPage';
+import { CommunityAnnouncementModal, COMMUNITY_DISMISSAL_KEY } from './components/CommunityHub';
 
 /** Light or dark for a profile: explicit choice wins, "auto" follows the device. */
 function resolveDark(p: UserProfile, systemDark?: boolean): boolean {
@@ -104,6 +105,8 @@ export default function App() {
   const [showDaVinciShowcase, setShowDaVinciShowcase] = useState(false);
   const [showAcademicCalendar, setShowAcademicCalendar] = useState(false);
   const [showCGPAEstimator, setShowCGPAEstimator] = useState(false);
+  const [showCommunityAnnouncement, setShowCommunityAnnouncement] = useState(false);
+  const [communityAnnouncementDismissedInMemory, setCommunityAnnouncementDismissedInMemory] = useState(false);
 
   // Initialize storage
   useEffect(() => {
@@ -126,6 +129,23 @@ export default function App() {
     }
     loadData();
   }, []);
+
+  // Show the release-specific community announcement only after splash and first-run onboarding.
+  // Dismissal is device-local and versioned so future releases can announce themselves independently.
+  useEffect(() => {
+    if (showSplashScreen || !profile.onboardingCompleted || currentTab !== 'home' || communityAnnouncementDismissedInMemory) return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(COMMUNITY_DISMISSAL_KEY) === '1'; } catch { /* continue without persistence */ }
+    if (dismissed) return;
+    const timer = window.setTimeout(() => setShowCommunityAnnouncement(true), 700);
+    return () => window.clearTimeout(timer);
+  }, [showSplashScreen, profile.onboardingCompleted, currentTab, communityAnnouncementDismissedInMemory]);
+
+  const closeCommunityAnnouncement = () => {
+    try { localStorage.setItem(COMMUNITY_DISMISSAL_KEY, '1'); } catch { /* dismissal remains in memory for this visit */ }
+    setCommunityAnnouncementDismissedInMemory(true);
+    setShowCommunityAnnouncement(false);
+  };
 
   // Refresh the automatic seasonal calendar hourly so midnight transitions happen without a reload.
   useEffect(() => {
@@ -486,6 +506,7 @@ export default function App() {
             onOpenDaVinciShowcase={() => setShowDaVinciShowcase(true)}
             onOpenAcademicCalendar={() => setShowAcademicCalendar(true)}
             onOpenCGPAEstimator={() => setShowCGPAEstimator(true)}
+            onOpenCommunityAnnouncement={() => setShowCommunityAnnouncement(true)}
             onAdInteraction={handleAdInteraction}
           />
         )}
@@ -745,6 +766,8 @@ export default function App() {
           activeSessions={activeSessions}
         />
       )}
+
+      {showCommunityAnnouncement && <CommunityAnnouncementModal onClose={closeCommunityAnnouncement} />}
     </div>
 
     {/* Official Certified University Printable Timetable (Printed on Print / PDF export) */}

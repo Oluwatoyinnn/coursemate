@@ -40,3 +40,14 @@ The project source was syntax-checked across all TypeScript files. A full depend
 - Back-to-Campus Checklist now supports adding, editing, deleting, completing, restoring the starter list and clearing completion marks. Existing saved boolean checklist data is migrated without losing completed items.
 - Campus Wrapped sharing remains plain text through the device share sheet (or clipboard fallback); a separate `.txt` download is now available.
 - Validation: all 60 TS/TSX source files passed TypeScript transpilation syntax checks. Full type-check/build could not be completed because dependency installation timed out in this environment.
+
+
+## CourseMate community and brand release — December 2026
+
+- Added a release-keyed community announcement modal. It waits until the splash screen and first-run onboarding have completed, appears on Home, remembers dismissal on the current browser/device, and can be reopened from the Home community card.
+- Added the official WhatsApp community invitation to Home, My Academic Space and the release announcement.
+- Added grouped official social destinations for CourseMate, The Sisco Initiative and Sisco Ask (Developer), including Sisco Ask's supplied LinkedIn, GitHub, X, TikTok and portfolio URLs.
+- Added permanent attribution: “A product of The Sisco Initiative” and “Developer: Sisco Ask”, while preserving existing “Built by Sisco” / “Designed & built by Sisco” credits and portfolio links. These attributions are independent of the Sisco promotional campaign expiry.
+- Focus Timer hardening: guarded completion against repeated effect execution, made local timer counters/history persistence resilient to storage errors, removed storage writes from state updater callbacks, and made the five-minute break actually start and run with a skip control.
+- Added stronger dark and seasonal modal-surface contrast rules, including dialogs mounted outside the main screen container.
+- Verification: all 62 TS/TSX source files passed TypeScript transpilation syntax checks, and `src/index.css` passed PostCSS parsing. A full type-check and production build remain unverified because `npm ci` timed out twice in this environment; run `npm ci`, `npm run lint` and `npm run build` before deployment.
